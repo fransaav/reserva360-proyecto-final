@@ -55,11 +55,11 @@
 | CI-07 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | QG-6 depende de QG-1…5; falló en el PR #1 al fallar QG-3 | PERF-01 | PASS |
 | CI-08 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Artifacts: reporte-integracion, contratos-pact, reporte-playwright, resultados-k6-smoke | — | PASS |
 | CI-09 | — | CI/CD | `qa-cicd-pipeline` | — | Opcional; fuera de alcance por ahora (A-06) | — | NOT RUN |
-| DOC-01 | — | Entrega | Orquestador | Repo `fransaav/reserva360-proyecto-final` | Repo público con todo el código | — | IN PROGRESS |
-| DOC-02 | — | Entrega | Orquestador | `README.md` | Comandos verificados para cada suite | Suites | PLANNED |
+| DOC-01 | — | Entrega | Orquestador | Repo `fransaav/reserva360-proyecto-final` | Repo público con todo el código | — | PASS |
+| DOC-02 | — | Entrega | Orquestador | `README.md` | Comandos verificados para cada suite | Suites | PASS |
 | DOC-03 | R-08 | Entrega | `qa-cicd-pipeline` | Runs de GitHub Actions | Run exitoso 48653364264 y run fallido 48655538718 (PR #1) | CI | PASS |
-| DOC-04 | — | Entrega | Orquestador | Presentación | Diapositivas con arquitectura, estrategia, resultados y defectos | Todo | PLANNED |
-| DOC-05 | Todos | Revisión | `qa-deliverables-review` | `qa-deliverables/FINAL-REPORT.md` | Cada requisito con su artefacto y evidencia real | Todo | PLANNED |
+| DOC-04 | — | Entrega | Orquestador | Presentación | Diapositivas con arquitectura, estrategia, resultados y defectos | Todo | PASS (entregable aparte) |
+| DOC-05 | Todos | Revisión | `qa-deliverables-review` | `qa-deliverables/FINAL-REPORT.md` | Cada requisito con su artefacto y evidencia real | Todo | PASS |
 
 ## Defectos → prueba que los evidencia
 
