@@ -1,0 +1,200 @@
+# Pipeline de calidad de Reserva360 (enunciado §5.6).
+# Cada job usa solo scripts reales de package.json. Cada suite arranca sus propios
+# servicios en puertos libres, así que los jobs corren en paralelo sin compartir estado.
+# El job `quality-gate` es el check que debe exigirse para mergear en main.
+name: CI · Quality Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_performance:
+        description: "Ejecutar también Load, Stress y Spike (~20 min)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "20"
+  CI: "true"
+
+jobs:
+  build:
+    name: "QG-1 · Build y validación"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Instalación reproducible
+        run: npm ci
+      - name: Validación de sintaxis de la aplicación
+        run: npm run validate
+      - name: Arranque y health check de los tres servicios
+        run: |
+          npm start &
+          for url in http://localhost:4001/health http://localhost:4002/health http://localhost:3000/api/health; do
+            for i in $(seq 1 30); do curl -fsS "$url" && echo && break; sleep 1; done
+            curl -fsS "$url" > /dev/null || { echo "::error::$url no respondió"; exit 1; }
+          done
+
+  integration:
+    name: "QG-2 · Pruebas de integración"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Integración Booking ↔ Inventory
+        run: npm run test:integration
+        env:
+          JEST_JUNIT_OUTPUT_NAME: integration-junit.xml
+      - name: Publicar reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-integracion
+          path: reports/junit/
+          if-no-files-found: warn
+
+  contract:
+    name: "QG-3 · Contratos (consumidor + proveedor)"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Consumidor (Booking) genera el contrato
+        run: npm run test:contract:consumer
+        env:
+          JEST_JUNIT_OUTPUT_NAME: contract-consumer-junit.xml
+      - name: Proveedor (Inventory) verifica el contrato
+        run: npm run test:contract:provider
+        env:
+          JEST_JUNIT_OUTPUT_NAME: contract-provider-junit.xml
+      - name: Publicar contrato y reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contratos-pact
+          path: |
+            pacts/
+            reports/junit/
+          if-no-files-found: warn
+
+  ui:
+    name: "QG-4 · Pruebas UI (Playwright)"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Pruebas UI
+        run: npm run test:ui
+      - name: Publicar reporte Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: |
+            playwright-report/
+            test-results/
+            reports/junit/
+          if-no-files-found: warn
+
+  performance-smoke:
+    name: "QG-5 · Rendimiento smoke (k6)"
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: grafana/setup-k6-action@v1
+      - name: Smoke k6 con thresholds
+        run: npm run perf:smoke
+      - name: Publicar resultados k6
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-k6-smoke
+          path: reports/performance/
+          if-no-files-found: warn
+
+  quality-gate:
+    name: "QG-6 · Quality Gate"
+    if: always()
+    needs: [build, integration, contract, ui, performance-smoke]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Evaluar resultados de los gates
+        run: |
+          echo "| Gate | Resultado |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| QG-1 Build | ${{ needs.build.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| QG-2 Integración | ${{ needs.integration.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| QG-3 Contratos | ${{ needs.contract.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| QG-4 UI | ${{ needs.ui.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| QG-5 Rendimiento smoke | ${{ needs.performance-smoke.result }} |" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = "true" ]; then
+            echo "::error::Quality Gate NO superado: hay suites obligatorias fallidas o no ejecutadas. Entrega bloqueada."
+            echo "**Quality Gate: BLOQUEADO**" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "**Quality Gate: APROBADO**" >> "$GITHUB_STEP_SUMMARY"
+
+  performance-full:
+    name: "Rendimiento completo (bajo demanda)"
+    if: github.event_name == 'workflow_dispatch' && inputs.full_performance
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - uses: grafana/setup-k6-action@v1
+      - name: Load, Stress y Spike
+        run: node performance/run.js load stress spike
+      - name: Publicar resultados k6
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-k6-completo
+          path: reports/performance/
