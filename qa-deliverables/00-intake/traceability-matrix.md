@@ -2,7 +2,7 @@
 
 > Relaciona cada requisito del enunciado con su riesgo, nivel de prueba, especialista, artefacto y evidencia.
 > Los IDs de requisito vienen de `assignment-analysis.md`. Los riesgos R-xx se detallarán en la Test Strategy.
-> Estados: `PLANNED`, `IN PROGRESS`, `DONE` (documento entregado), `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. Integración, contrato, UI y rendimiento: rutas definitivas, ejecutadas el 10/12/2026. El resto son propuestas.
+> Estados: `PLANNED`, `IN PROGRESS`, `DONE` (documento entregado), `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. Integración, contrato, UI, rendimiento y CI/CD: rutas definitivas, ejecutadas el 10/12/2026. El resto son propuestas.
 
 ## Riesgos iniciales
 
@@ -37,7 +37,7 @@
 | CON-04 | R-03 | Contrato | `qa-contract-testing` | idem | `POST /rooms/R101/reserve` 200 `{roomId, reserved:true, status:"HELD"}` | Provider states | PASS |
 | CON-05 | R-03 | Contrato | `qa-contract-testing` | idem | `POST /rooms/R999/reserve` 404 con estructura de error estable (`code` y `message` string) | idem | PASS |
 | CON-07 (extra) | R-03 | Contrato | `qa-contract-testing` | idem | `GET /rooms/R103/availability` 200 `available:false`; Booking no intenta bloquear | idem | PASS |
-| CON-06 | R-03, R-08 | Contrato + CI | `qa-contract-testing` + `qa-cicd-pipeline` | `tests/contract/provider/*.test.js`, `pacts/` y job de CI | El job de proveedor falla si Inventory rompe el pact (demo en PR). Detección ya verificada en local con 2 mutaciones | CON-01…05 | IN PROGRESS |
+| CON-06 | R-03, R-08 | Contrato + CI | `qa-contract-testing` + `qa-cicd-pipeline` | `tests/contract/provider/*.test.js`, `pacts/` y job de CI | Contratos en QG-3. PR #1 (checkedAt como epoch) bloqueado: 3 pact failures | CON-01…05 | PASS |
 | UI-01 | R-07 | UI | `qa-ui-e2e-playwright` | `tests/ui/reserva.spec.js` | 3 tarjetas visibles; estado "Servicios operativos" | App aislada por prueba | PASS |
 | UI-02 | R-01 | UI | `qa-ui-e2e-playwright` | idem | R103 marcada "No disponible" y ausente del `<select>` | idem | PASS |
 | UI-03 | R-01 | UI | `qa-ui-e2e-playwright` | idem | Mensaje "Reserva B0001 confirmada correctamente." | idem | PASS |
@@ -50,14 +50,14 @@
 | PERF-03 | R-07 | Rendimiento | `qa-performance-k6` | `performance/stress.js` | 20→40→60 VUs, 9 min, 230 req/s: sin degradación (p95 3,1 / 5,2 ms). El punto de degradación está por encima de 60 VUs | k6 | PASS (límite no alcanzado) |
 | PERF-04 | R-07 | Rendimiento | `qa-performance-k6` | `performance/spike.js` | 5→40→5 VUs: sin errores; recuperación inmediata (p99 de reserva 11,8 ms) | k6 | PASS |
 | PERF-05…07 | R-07 | Rendimiento | `qa-performance-k6` | `qa-deliverables/05-performance/resultados.md` + resúmenes JSON | `qa-deliverables/05-performance/resultados.md`: métricas por flujo, análisis, cuellos de botella y recomendaciones | PERF-01…04 | PASS |
-| CI-01…03 | R-08 | CI/CD | `qa-cicd-pipeline` | `.github/workflows/ci.yml` | Run en PR y en push a `main`; `npm ci` | Scripts reales | PLANNED |
-| CI-04…06 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Jobs separados de integración, contrato y UI | Suites | PLANNED |
-| CI-07 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Job `quality-gate` que depende de todos y del smoke k6 | PERF-01 | PLANNED |
-| CI-08 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Artifacts: reportes Jest/Playwright, pacts y resumen k6 | — | PLANNED |
+| CI-01…03 | R-08 | CI/CD | `qa-cicd-pipeline` | `.github/workflows/ci.yml` | Run 48653364264 (push a main) y run 48655538718 (PR); `npm ci` y `validate` | Scripts reales | PASS |
+| CI-04…06 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Jobs QG-2, QG-3 y QG-4 en paralelo tras QG-1 | Suites | PASS |
+| CI-07 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | QG-6 depende de QG-1…5; falló en el PR #1 al fallar QG-3 | PERF-01 | PASS |
+| CI-08 | R-08 | CI/CD | `qa-cicd-pipeline` | idem | Artifacts: reporte-integracion, contratos-pact, reporte-playwright, resultados-k6-smoke | — | PASS |
 | CI-09 | — | CI/CD | `qa-cicd-pipeline` | — | Opcional; fuera de alcance por ahora (A-06) | — | NOT RUN |
 | DOC-01 | — | Entrega | Orquestador | Repo `fransaav/reserva360-proyecto-final` | Repo público con todo el código | — | IN PROGRESS |
 | DOC-02 | — | Entrega | Orquestador | `README.md` | Comandos verificados para cada suite | Suites | PLANNED |
-| DOC-03 | R-08 | Entrega | `qa-cicd-pipeline` | Runs de GitHub Actions | 1 run verde en `main` y 1 PR bloqueado por el Quality Gate | CI | PLANNED |
+| DOC-03 | R-08 | Entrega | `qa-cicd-pipeline` | Runs de GitHub Actions | Run exitoso 48653364264 y run fallido 48655538718 (PR #1) | CI | PASS |
 | DOC-04 | — | Entrega | Orquestador | Presentación | Diapositivas con arquitectura, estrategia, resultados y defectos | Todo | PLANNED |
 | DOC-05 | Todos | Revisión | `qa-deliverables-review` | `qa-deliverables/FINAL-REPORT.md` | Cada requisito con su artefacto y evidencia real | Todo | PLANNED |
 
