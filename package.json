@@ -8,10 +8,66 @@
     "start": "node src/dev.js",
     "start:gateway": "node src/gateway.js",
     "start:inventory": "node src/inventory.js",
-    "start:booking": "node src/booking.js"
+    "start:booking": "node src/booking.js",
+    "validate": "node --check src/inventory.js && node --check src/booking.js && node --check src/gateway.js && node --check src/dev.js && node --check public/app.js",
+    "test:integration": "jest --selectProjects integration",
+    "test:contract:consumer": "jest --selectProjects contract-consumer",
+    "test:contract:provider": "jest --selectProjects contract-provider",
+    "test:contract": "npm run test:contract:consumer && npm run test:contract:provider",
+    "test:ui": "playwright test",
+    "perf:smoke": "node performance/run.js smoke",
+    "perf:load": "node performance/run.js load",
+    "perf:stress": "node performance/run.js stress",
+    "perf:spike": "node performance/run.js spike",
+    "perf:all": "node performance/run.js smoke load stress spike"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@pact-foundation/pact": "^17.1.4",
+    "@playwright/test": "^1.66.0",
+    "jest": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  },
+  "jest": {
+    "testTimeout": 30000,
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "reports/junit",
+          "outputName": "jest-junit.xml",
+          "addFileAttribute": "true"
+        }
+      ]
+    ],
+    "projects": [
+      {
+        "displayName": "integration",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/tests/integration/**/*.test.js"
+        ]
+      },
+      {
+        "displayName": "contract-consumer",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/tests/contract/consumer/**/*.test.js"
+        ]
+      },
+      {
+        "displayName": "contract-provider",
+        "testEnvironment": "node",
+        "testMatch": [
+          "<rootDir>/tests/contract/provider/**/*.test.js"
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,208 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 31105,
+            "rate": 57.538063811755315
+        },
+        "http_req_waiting": {
+            "p(95)": 3.618524999999994,
+            "p(99)": 7.605676999999996,
+            "avg": 1.437038045330315,
+            "min": 0,
+            "med": 1.046,
+            "max": 71.2732,
+            "p(90)": 2.717020000000001
+        },
+        "iteration_duration": {
+            "max": 926.744,
+            "p(90)": 773.32998,
+            "p(95)": 812.4487,
+            "p(99)": 864.9466,
+            "avg": 606.7667357466601,
+            "min": 306.6385,
+            "med": 606.7161
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 124420,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 60
+        },
+        "http_req_duration": {
+            "avg": 1.6142303673042757,
+            "min": 0,
+            "med": 1.2175,
+            "max": 72.0254,
+            "p(90)": 2.9614,
+            "p(95)": 3.833904999999999,
+            "p(99)": 8.003248999999993
+        },
+        "checks": {
+            "passes": 217735,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.95": false
+            },
+            "value": 1
+        },
+        "http_req_duration{flow:reserva}": {
+            "p(90)": 4.022760000000001,
+            "p(95)": 5.159479999999999,
+            "p(99)": 10.365747999999998,
+            "avg": 2.3907537855650363,
+            "min": 0,
+            "med": 2.0231,
+            "max": 72.0254,
+            "thresholds": {
+                "p(95)<3000": false
+            }
+        },
+        "http_req_sending": {
+            "max": 42.5445,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.00669332422440122,
+            "min": 0,
+            "med": 0
+        },
+        "data_sent": {
+            "count": 15320394,
+            "rate": 28339.68196731179
+        },
+        "http_req_blocked": {
+            "avg": 0.0022934359427744743,
+            "min": 0,
+            "med": 0,
+            "max": 3.8934,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 1.6142303673042757,
+            "min": 0,
+            "med": 1.2175,
+            "max": 72.0254,
+            "p(90)": 2.9614,
+            "p(95)": 3.833904999999999,
+            "p(99)": 8.003248999999993
+        },
+        "http_req_connecting": {
+            "max": 3.6709,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.0006710689599742805,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_reqs": {
+            "count": 124420,
+            "rate": 230.15225524702126
+        },
+        "data_received": {
+            "count": 53469203,
+            "rate": 98907.39155048059
+        },
+        "vus_max": {
+            "value": 60,
+            "min": 60,
+            "max": 60
+        },
+        "http_req_duration{flow:consulta}": {
+            "avg": 1.3553892278840645,
+            "min": 0,
+            "med": 1.0551,
+            "max": 56.5504,
+            "p(90)": 2.415660000000001,
+            "p(95)": 3.13273,
+            "p(99)": 6.526422000000001,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_receiving": {
+            "max": 48.4003,
+            "p(90)": 0.6626,
+            "p(95)": 0.8447049999999988,
+            "p(99)": 1.017,
+            "avg": 0.1704989977495575,
+            "min": 0,
+            "med": 0
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "rooms: 200": {
+                "fails": 0,
+                "name": "rooms: 200",
+                "path": "::rooms: 200",
+                "id": "d5166c6924eca09f4dbac7ab2df4b698",
+                "passes": 31105
+            },
+            "rooms: 3 habitaciones": {
+                "fails": 0,
+                "name": "rooms: 3 habitaciones",
+                "path": "::rooms: 3 habitaciones",
+                "id": "9df25fed734b9d4a81db520bd1fdf210",
+                "passes": 31105
+            },
+            "availability: 200": {
+                "name": "availability: 200",
+                "path": "::availability: 200",
+                "id": "63fc932c3a1ad8afa7508f1ea5435397",
+                "passes": 31105,
+                "fails": 0
+            },
+            "availability: booleano": {
+                "fails": 0,
+                "name": "availability: booleano",
+                "path": "::availability: booleano",
+                "id": "1fe91b663032a7b887ed3d91cf559458",
+                "passes": 31105
+            },
+            "bookings: 200 con lista": {
+                "name": "bookings: 200 con lista",
+                "path": "::bookings: 200 con lista",
+                "id": "88d57927f49d6c5348e3265564ca3801",
+                "passes": 31105,
+                "fails": 0
+            },
+            "reserva: 201 o 409": {
+                "path": "::reserva: 201 o 409",
+                "id": "1e33a69aec80189abb5ebb8fb8d3d698",
+                "passes": 31105,
+                "fails": 0,
+                "name": "reserva: 201 o 409"
+            },
+            "reserva: cuerpo coherente con el estado": {
+                "fails": 0,
+                "name": "reserva: cuerpo coherente con el estado",
+                "path": "::reserva: cuerpo coherente con el estado",
+                "id": "202e10614301af47b6fe9f15fbc7177d",
+                "passes": 31105
+            }
+        }
+    }
+}

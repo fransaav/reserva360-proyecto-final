@@ -1,0 +1,208 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "rooms: 200": {
+                "name": "rooms: 200",
+                "path": "::rooms: 200",
+                "id": "d5166c6924eca09f4dbac7ab2df4b698",
+                "passes": 30,
+                "fails": 0
+            },
+            "rooms: 3 habitaciones": {
+                "fails": 0,
+                "name": "rooms: 3 habitaciones",
+                "path": "::rooms: 3 habitaciones",
+                "id": "9df25fed734b9d4a81db520bd1fdf210",
+                "passes": 30
+            },
+            "availability: 200": {
+                "path": "::availability: 200",
+                "id": "63fc932c3a1ad8afa7508f1ea5435397",
+                "passes": 30,
+                "fails": 0,
+                "name": "availability: 200"
+            },
+            "availability: booleano": {
+                "name": "availability: booleano",
+                "path": "::availability: booleano",
+                "id": "1fe91b663032a7b887ed3d91cf559458",
+                "passes": 30,
+                "fails": 0
+            },
+            "bookings: 200 con lista": {
+                "name": "bookings: 200 con lista",
+                "path": "::bookings: 200 con lista",
+                "id": "88d57927f49d6c5348e3265564ca3801",
+                "passes": 30,
+                "fails": 0
+            },
+            "reserva: 201 o 409": {
+                "name": "reserva: 201 o 409",
+                "path": "::reserva: 201 o 409",
+                "id": "1e33a69aec80189abb5ebb8fb8d3d698",
+                "passes": 30,
+                "fails": 0
+            },
+            "reserva: cuerpo coherente con el estado": {
+                "name": "reserva: cuerpo coherente con el estado",
+                "path": "::reserva: cuerpo coherente con el estado",
+                "id": "202e10614301af47b6fe9f15fbc7177d",
+                "passes": 30,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "http_req_duration{flow:reserva}": {
+            "avg": 6.465653333333334,
+            "min": 2.7693,
+            "med": 4.31625,
+            "max": 53.6268,
+            "p(90)": 8.56166,
+            "p(95)": 10.126144999999992,
+            "p(99)": 41.35194100000004,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_receiving": {
+            "med": 0,
+            "max": 1.6704,
+            "p(90)": 0.93601,
+            "p(95)": 1.0047249999999999,
+            "p(99)": 1.5150160000000001,
+            "avg": 0.3757683333333331,
+            "min": 0
+        },
+        "http_req_duration": {
+            "med": 2.3762499999999998,
+            "max": 53.6268,
+            "p(90)": 5.291690000000004,
+            "p(95)": 7.337849999999997,
+            "p(99)": 26.973316000000032,
+            "avg": 3.5532208333333326,
+            "min": 0.5044
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0.018089166666666667,
+            "min": 0,
+            "med": 0,
+            "max": 2.1707,
+            "p(90)": 0
+        },
+        "http_req_sending": {
+            "avg": 0.005874166666666666,
+            "min": 0,
+            "med": 0,
+            "max": 0.7049,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 120,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 120,
+            "rate": 1.9347292485475323
+        },
+        "http_req_waiting": {
+            "avg": 3.1715783333333323,
+            "min": 0.5044,
+            "med": 1.9143,
+            "max": 52.8815,
+            "p(90)": 5.291690000000004,
+            "p(95)": 6.740299999999994,
+            "p(99)": 26.116587000000035
+        },
+        "data_received": {
+            "count": 51277,
+            "rate": 826.7259306480984
+        },
+        "iterations": {
+            "count": 30,
+            "rate": 0.48368231213688306
+        },
+        "checks": {
+            "passes": 210,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 3.5532208333333326,
+            "min": 0.5044,
+            "med": 2.3762499999999998,
+            "max": 53.6268,
+            "p(90)": 5.291690000000004,
+            "p(95)": 7.337849999999997,
+            "p(99)": 26.973316000000032
+        },
+        "http_req_blocked": {
+            "max": 2.1707,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.8203680000000022,
+            "avg": 0.026529166666666666,
+            "min": 0,
+            "med": 0
+        },
+        "data_sent": {
+            "count": 14840,
+            "rate": 239.26151707037815
+        },
+        "iteration_duration": {
+            "p(90)": 2501.6535900000003,
+            "p(95)": 2582.10317,
+            "p(99)": 2707.26314,
+            "avg": 2067.4727500000004,
+            "min": 1378.7406,
+            "med": 2096.91255,
+            "max": 2753.2322
+        },
+        "http_req_duration{flow:consulta}": {
+            "min": 0.5044,
+            "med": 2.0288500000000003,
+            "max": 29.7442,
+            "p(90)": 4.089470000000001,
+            "p(95)": 5.529244999999998,
+            "p(99)": 16.764795999999993,
+            "avg": 2.582409999999999,
+            "thresholds": {
+                "p(95)<800": false
+            }
+        }
+    }
+}

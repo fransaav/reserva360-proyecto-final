@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "smoke",
+    "exitCode": 0,
+    "thresholdsOk": true,
+    "startedAt": "2026-12-10T21:12:37.495Z",
+    "finishedAt": "2026-12-10T21:13:40.077Z"
+  },
+  {
+    "scenario": "load",
+    "exitCode": 0,
+    "thresholdsOk": true,
+    "startedAt": "2026-12-10T21:13:40.787Z",
+    "finishedAt": "2026-12-10T21:19:41.568Z"
+  },
+  {
+    "scenario": "stress",
+    "exitCode": 0,
+    "thresholdsOk": true,
+    "startedAt": "2026-12-10T21:19:42.395Z",
+    "finishedAt": "2026-12-10T21:28:43.690Z"
+  },
+  {
+    "scenario": "spike",
+    "exitCode": 0,
+    "thresholdsOk": true,
+    "startedAt": "2026-12-10T21:28:44.392Z",
+    "finishedAt": "2026-12-10T21:32:55.190Z"
+  }
+]
