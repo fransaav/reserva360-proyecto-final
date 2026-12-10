@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { PactV3, MatchersV3 } = require("@pact-foundation/pact");
 const { startBooking } = require("../../support/services");
+const { freePort } = require("../../support/ports");
 
 const { boolean, string, regex, iso8601DateTimeWithMillis } = MatchersV3;
 
@@ -16,11 +17,16 @@ const PACT_DIR = path.resolve(__dirname, "..", "..", "..", "pacts");
 // ejecución para que el contrato refleje solo las interacciones vigentes.
 fs.rmSync(path.join(PACT_DIR, "BookingAPI-InventoryAPI.json"), { force: true });
 
-const provider = new PactV3({
-  consumer: "BookingAPI",
-  provider: "InventoryAPI",
-  dir: PACT_DIR,
-  logLevel: "warn"
+// El puerto del mock se elige con freePort para evitar los puertos que fetch bloquea.
+let provider;
+beforeAll(async () => {
+  provider = new PactV3({
+    port: await freePort(),
+    consumer: "BookingAPI",
+    provider: "InventoryAPI",
+    dir: PACT_DIR,
+    logLevel: "warn"
+  });
 });
 
 // Estructura de error del proveedor que Booking reenvía sin transformar al cliente

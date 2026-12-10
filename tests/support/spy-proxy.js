@@ -5,8 +5,9 @@
 // - setTarget(): cambia el proveedor destino (usado para reiniciar Inventory por interacción).
 // No es un mock del servicio bajo prueba: el proveedor que responde es el real.
 const http = require("node:http");
+const { freePort } = require("./ports");
 
-function createSpyProxy(initialTarget) {
+async function createSpyProxy(initialTarget) {
   let target = initialTarget;
   let mode = "pass";
   const calls = [];
@@ -31,8 +32,9 @@ function createSpyProxy(initialTarget) {
     socket.on("close", () => sockets.delete(socket));
   });
 
+  const listenPort = await freePort();
   return new Promise(resolve => {
-    server.listen(0, "127.0.0.1", () => {
+    server.listen(listenPort, "127.0.0.1", () => {
       const { port } = server.address();
       resolve({
         url: `http://127.0.0.1:${port}`,

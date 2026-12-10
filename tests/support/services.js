@@ -3,23 +3,11 @@
 // parte siempre de los datos iniciales (R101/R102 disponibles, R103 no disponible)
 // sin modificar la aplicación.
 const { spawn } = require("node:child_process");
-const net = require("node:net");
 const path = require("node:path");
 const { createSpyProxy } = require("./spy-proxy");
+const { freePort } = require("./ports");
 
 const SRC = path.resolve(__dirname, "..", "..", "src");
-
-function freePort() {
-  return new Promise((resolve, reject) => {
-    const srv = net.createServer();
-    srv.unref();
-    srv.on("error", reject);
-    srv.listen(0, "127.0.0.1", () => {
-      const { port } = srv.address();
-      srv.close(() => resolve(port));
-    });
-  });
-}
 
 async function waitForHealth(url, child, timeoutMs = 15000) {
   const deadline = Date.now() + timeoutMs;
@@ -59,7 +47,7 @@ async function startInventory() {
   const port = await freePort();
   const child = startProcess("inventory.js", { INVENTORY_PORT: String(port) });
   const url = `http://127.0.0.1:${port}`;
-  await waitForHealth(`${url}/health`, child);
+  await waitForHealth(`${url}/health`, child).catch(async e => { await stopProcess(child); throw e; });
   return { url, port, child, stop: () => stopProcess(child) };
 }
 
@@ -67,7 +55,7 @@ async function startBooking(inventoryUrl) {
   const port = await freePort();
   const child = startProcess("booking.js", { BOOKING_PORT: String(port), INVENTORY_URL: inventoryUrl });
   const url = `http://127.0.0.1:${port}`;
-  await waitForHealth(`${url}/health`, child);
+  await waitForHealth(`${url}/health`, child).catch(async e => { await stopProcess(child); throw e; });
   return { url, port, child, stop: () => stopProcess(child) };
 }
 
@@ -75,7 +63,7 @@ async function startGateway(inventoryUrl, bookingUrl) {
   const port = await freePort();
   const child = startProcess("gateway.js", { PORT: String(port), INVENTORY_URL: inventoryUrl, BOOKING_URL: bookingUrl });
   const url = `http://127.0.0.1:${port}`;
-  await waitForHealth(`${url}/api/health`, child);
+  await waitForHealth(`${url}/api/health`, child).catch(async e => { await stopProcess(child); throw e; });
   return { url, port, child, stop: () => stopProcess(child) };
 }
 
